@@ -1,154 +1,252 @@
-🏥 Hệ thống Quản lý Hồ sơ Bệnh án Điện tử Phi tập trung (Decentralized Electronic Health Records)
-📌 Tổng quan
+# 🏥 Hệ thống Quản lý Hồ sơ Bệnh án Điện tử Phi tập trung (Blockchain EHR)
 
-Hệ thống Quản lý Hồ sơ Bệnh án Điện tử Phi tập trung (Decentralized Electronic Health Records - EHR) được xây dựng nhằm lưu trữ và quản lý hồ sơ y tế an toàn bằng công nghệ Blockchain kết hợp IPFS.
+## 📌 Giới thiệu
 
-Khác với các hệ thống lưu trữ tập trung truyền thống, dữ liệu y tế được lưu trên IPFS, trong khi Ethereum Blockchain lưu trữ hash và quản lý quyền truy cập thông qua Smart Contract, giúp đảm bảo:
+Hệ thống Quản lý Hồ sơ Bệnh án Điện tử Phi tập trung (Decentralized Electronic Health Records - EHR) được xây dựng nhằm lưu trữ và quản lý hồ sơ y tế an toàn bằng công nghệ **Blockchain Ethereum** kết hợp **IPFS**.
 
-🔒 Bảo mật và toàn vẹn dữ liệu.
-👨‍⚕️ Bệnh nhân làm chủ quyền chia sẻ hồ sơ.
-🏥 Các bệnh viện có thể chia sẻ dữ liệu an toàn.
-📋 Minh bạch lịch sử truy cập hồ sơ.
-🌐 Hạn chế sửa đổi hoặc giả mạo dữ liệu.
+Thay vì lưu trữ dữ liệu trên máy chủ tập trung, hệ thống sử dụng **IPFS** để lưu trữ hồ sơ bệnh án và **Smart Contract** trên Ethereum để quản lý thông tin, xác thực dữ liệu và kiểm soát quyền truy cập.
 
-Hệ thống gồm 3 vai trò chính:
+Hệ thống mang lại các lợi ích:
 
-👤 Bệnh nhân (Patient)
-Đăng ký tài khoản.
-Đăng nhập bằng MetaMask.
-Tải lên hồ sơ bệnh án lên IPFS.
-Xem hồ sơ bệnh án.
-Quản lý yêu cầu truy cập từ bác sĩ.
-Cấp hoặc từ chối quyền truy cập.
-Thu hồi quyền truy cập của bác sĩ.
-Xem lịch sử truy cập hồ sơ.
-👨‍⚕️ Bác sĩ (Doctor)
-Đăng ký tài khoản.
-Gửi yêu cầu truy cập hồ sơ bệnh nhân.
-Xem danh sách bệnh nhân được quản lý.
-Xem hồ sơ bệnh án khi được cấp quyền.
-Thêm chẩn đoán điều trị.
-Yêu cầu xét nghiệm.
-Thu hồi quyền truy cập sau khi điều trị.
-🧪 Trung tâm xét nghiệm (Diagnostic Center)
-Đăng ký tài khoản.
-Nhận yêu cầu xét nghiệm từ bác sĩ.
-Tạo kết quả xét nghiệm.
-Lưu kết quả lên IPFS.
-Kết quả được cập nhật tự động vào hồ sơ bệnh án để bệnh nhân và bác sĩ cùng xem.
-🚀 Công nghệ sử dụng
-Blockchain
-Ethereum
-Solidity
-Ganache
-MetaMask
-Lưu trữ phi tập trung
-IPFS (InterPlanetary File System)
-Front-end
-ReactJS
-HTML
-CSS
-JavaScript
-Blockchain Development
-Truffle
-Development Environment
-Node.js
-npm
-Version Control
-Git
-GitHub
-📷 Giao diện hệ thống
-🏠 Trang chủ
+- 🔒 Bảo mật và đảm bảo tính toàn vẹn dữ liệu.
+- 👤 Bệnh nhân toàn quyền quản lý việc chia sẻ hồ sơ.
+- 👨‍⚕️ Bác sĩ chỉ được xem hồ sơ khi được cấp quyền.
+- 🧪 Trung tâm xét nghiệm cập nhật kết quả trực tiếp vào hồ sơ.
+- 📋 Lưu lại lịch sử truy cập minh bạch trên Blockchain.
+- 🌐 Lưu trữ dữ liệu phi tập trung bằng IPFS.
+
+---
+
+# 👥 Các vai trò trong hệ thống
+
+## 👤 Bệnh nhân
+
+- Đăng ký tài khoản.
+- Đăng nhập bằng MetaMask.
+- Tải hồ sơ bệnh án lên IPFS.
+- Xem hồ sơ bệnh án.
+- Quản lý yêu cầu truy cập từ bác sĩ.
+- Cấp hoặc từ chối quyền truy cập.
+- Thu hồi quyền truy cập của bác sĩ.
+- Xem lịch sử truy cập hồ sơ.
+
+---
+
+## 👨‍⚕️ Bác sĩ
+
+- Đăng ký tài khoản.
+- Gửi yêu cầu truy cập hồ sơ bệnh nhân.
+- Xem danh sách bệnh nhân được cấp quyền.
+- Xem hồ sơ bệnh án.
+- Thêm chẩn đoán điều trị.
+- Gửi yêu cầu xét nghiệm.
+- Thu hồi quyền truy cập sau khi điều trị.
+
+---
+
+## 🧪 Trung tâm xét nghiệm
+
+- Đăng ký tài khoản.
+- Nhận yêu cầu xét nghiệm từ bác sĩ.
+- Tạo kết quả xét nghiệm.
+- Lưu kết quả lên IPFS.
+- Cập nhật kết quả vào hồ sơ bệnh án.
+
+---
+
+# 🚀 Công nghệ sử dụng
+
+### Blockchain
+
+- Ethereum
+- Solidity
+- Truffle
+- Ganache
+- MetaMask
+
+### Lưu trữ phi tập trung
+
+- IPFS
+
+### Front-end
+
+- ReactJS
+- HTML
+- CSS
+- JavaScript
+
+### Môi trường phát triển
+
+- Node.js
+- npm
+
+### Quản lý mã nguồn
+
+- Git
+- GitHub
+
+---
+
+# 📷 Giao diện hệ thống
+
+## 🏠 Trang chủ
+
 ![Home](images/home.png)
-🔑 Đăng nhập
+
+## 🔑 Đăng nhập
+
 ![Login](images/login.png)
-👤 Giao diện Bệnh nhân
-Dashboard bệnh nhân
-![Patient Profile](images/benhnhan.png)
-Quản lý yêu cầu từ bác sĩ
-![Access Request](images/capquyen.png)
-👨‍⚕️ Giao diện Bác sĩ
-Dashboard bệnh nhân
-![Doctor Patients](images/bacsi.png)
-Xem hồ sơ bệnh án
-![View Record](images/xemhoso.png)
-Thêm chẩn đoán
-![Diagnosis](images/chuandoan2.png)
+
+---
+
+## 👤 Giao diện Bệnh nhân
+
+### Dashboard
+
+![Patient](images/benhnhan.png)
+
+### Quản lý yêu cầu truy cập
+
+![Access](images/capquyen.png)
+
+---
+
+## 👨‍⚕️ Giao diện Bác sĩ
+
+### Danh sách bệnh nhân
+
+![Doctor](images/bacsi.png)
+
+### Xem hồ sơ bệnh án
+
+![Medical Record](images/xemhoso.png)
+
+### Thêm chẩn đoán
+
 ![Diagnosis](images/chuandoan1.png)
-🧪 Giao diện Trung tâm xét nghiệm
-Dashboard trung tâm
-![Lab Dashboard](images/trungtam.png)
-Tạo báo cáo
+
+![Diagnosis](images/chuandoan2.png)
+
+---
+
+## 🧪 Giao diện Trung tâm xét nghiệm
+
+### Dashboard
+
+![Diagnostic](images/trungtam.png)
+
+### Tạo kết quả xét nghiệm
+
 ![Lab Result](images/chuandoan.png)
-📄 Hồ sơ sau khi cập nhật kết quả xét nghiệm
 
-Bệnh nhân và bác sĩ đều có thể xem kết quả xét nghiệm đã được lưu trên IPFS và xác thực bằng Blockchain.
+---
 
-⚙️ Yêu cầu cài đặt
-1. Cài đặt Node.js
+# 📄 Hồ sơ sau khi cập nhật kết quả xét nghiệm
+
+Sau khi trung tâm xét nghiệm tải kết quả lên IPFS, bệnh nhân và bác sĩ được cấp quyền có thể xem trực tiếp kết quả trong hồ sơ bệnh án. Dữ liệu được xác thực và quản lý thông qua Blockchain.
+
+---
+
+# ⚙️ Hướng dẫn cài đặt
+
+## 1. Cài đặt Node.js
 
 https://nodejs.org/
 
-2. Cài đặt Ganache
+## 2. Cài đặt Ganache
 
 https://trufflesuite.com/ganache/
 
-3. Cài đặt MetaMask
+## 3. Cài đặt MetaMask
 
 https://metamask.io/
 
-4. Cài đặt IPFS Desktop hoặc Kubo
+## 4. Cài đặt IPFS Desktop hoặc Kubo
 
 https://docs.ipfs.tech/install/
 
-5. Clone project
-git clone <your-repository-link>
-cd ehr-blockchain
-6. Cài đặt thư viện
+---
+
+## 5. Clone dự án
+
+```bash
+git clone <repository-url>
+cd <tên-thư-mục-dự-án>
+```
+
+## 6. Cài đặt các thư viện
+
+```bash
 npm install
-7. Cài đặt Truffle
+```
+
+## 7. Cài đặt Truffle
+
+```bash
 npm install -g truffle
-8. Khởi động Ganache
-Tạo Workspace
-Import project
-Chọn file
-truffle-config.js
-9. Compile Smart Contract
+```
+
+## 8. Khởi động Ganache
+
+- Tạo Workspace mới.
+- Import dự án.
+- Chọn file `truffle-config.js`.
+
+## 9. Biên dịch Smart Contract
+
+```bash
 truffle compile
-10. Deploy Smart Contract
+```
+
+## 10. Triển khai Smart Contract
+
+```bash
 truffle migrate --reset
-11. Chạy IPFS
+```
 
-Khởi động IPFS daemon:
+## 11. Khởi động IPFS
 
+```bash
 ipfs daemon
-12. Chạy React
+```
+
+## 12. Chạy ứng dụng React
+
+```bash
 npm start
+```
 
-Ứng dụng sẽ chạy tại:
+Truy cập ứng dụng tại:
 
+```
 http://localhost:3000
-📂 Cấu trúc hệ thống
-├── client/
-│   ├── public/
-│   ├── src/
-│
-├── contracts/
-│
-├── migrations/
-│
-├── test/
-│
+```
+
+---
+
+# 📂 Cấu trúc dự án
+
+```
 ├── build/
-│
-├── truffle-config.js
-│
+├── contracts/
+├── migrations/
+├── public/
+├── src/
+├── test/
+├── images/
 ├── package.json
-🔐 Chức năng nổi bật
-✅ Lưu trữ hồ sơ trên IPFS.
-✅ Xác thực dữ liệu bằng Ethereum Blockchain.
-✅ Quản lý quyền truy cập bằng Smart Contract.
-✅ Bệnh nhân toàn quyền cấp và thu hồi quyền truy cập.
-✅ Bác sĩ gửi yêu cầu truy cập trước khi xem hồ sơ.
-✅ Chẩn đoán và kết quả xét nghiệm được cập nhật trực tiếp vào hồ sơ bệnh án.
-✅ Lưu lịch sử truy cập nhằm đảm bảo tính minh bạch.
+├── truffle-config.js
+└── README.md
+```
+
+---
+
+# ✨ Chức năng nổi bật
+
+- ✅ Lưu trữ hồ sơ bệnh án trên IPFS.
+- ✅ Xác thực dữ liệu bằng Blockchain Ethereum.
+- ✅ Quản lý quyền truy cập bằng Smart Contract.
+- ✅ Bệnh nhân chủ động cấp và thu hồi quyền truy cập.
+- ✅ Bác sĩ gửi yêu cầu trước khi xem hồ sơ bệnh án.
+- ✅ Cập nhật chẩn đoán và kết quả xét nghiệm trực tiếp vào hồ sơ.
+- ✅ Lưu lịch sử truy cập để đảm bảo tính minh bạch và an toàn dữ liệu.
